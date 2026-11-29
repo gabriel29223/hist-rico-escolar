@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jornada Acadêmica • Do Pré ao Terceirão</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        /* VARIÁVEIS DO TEMA CLARO (PADRÃO) */
+        :root {
+            --nav-bg: rgba(9, 13, 22, 0.96);
+            --hero-bg: #090d16;
+            --bg-page: #f8fafc;
+            --card-bg: #ffffff;
+            --card-border: #e2e8f0;
+            --text-title: #090d16;
+            --text-body: #475569;
+            --num-color: #cbd5e1;
+            --blue-primary: #2563eb;
+            --blue-bright: #3b82f6;
+            --blue-soft: #eff6ff;
+            --terceirao-bg: #111827;
+            --terceirao-border: #1e293b;
+        }
+
+
+        /* VARIÁVEIS DO TEMA ESCURO */
+        body.dark-mode {
+            --bg-page: #0b1120;
+            --card-bg: #111827;
+            --card-border: #1e293b;
+            --text-title: #f8fafc;
+            --text-body: #94a3b8;
+            --num-color: #1e293b;
+            --blue-soft: rgba(37, 99, 235, 0.2);
+            --terceirao-bg: #172554;
+            --terceirao-border: #1d4ed8;
+        }
+
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-body);
+            line-height: 1.65;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+
+        /* NAVBAR */
+        nav {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            background-color: var(--nav-bg);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            z-index: 1000;
+            padding: 16px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+
+        .nav-logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #ffffff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+
+        .nav-logo span {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background-color: var(--blue-bright);
+            border-radius: 2px;
+        }
+
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+
+        .nav-menu {
+            display: flex;
+            gap: 24px;
+            list-style: none;
+        }
+
+
+        .nav-menu a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: #ffffff;
+        }
+
+
+        /* BOTÃO ALTERNAR TEMA */
+        .theme-toggle {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+
+
+        .theme-toggle:hover {
+            background-color: var(--blue-primary);
+            border-color: var(--blue-primary);
+        }
+
+
+        /* HERO SECTION */
+        .hero {
+            background-color: var(--hero-bg);
+            background-image:
+                radial-gradient(circle at 80% 20%, rgba(37, 99, 235, 0.28), transparent 45%),
+                radial-gradient(circle at 15% 85%, rgba(59, 130, 246, 0.15), transparent 40%);
+            color: #ffffff;
+            padding: 100px 8% 95px 8%;
+            border-bottom: 1px solid #1e293b;
+        }
+
+
+        .hero-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+
+        .hero-pill {
+            display: inline-block;
+            background-color: rgba(37, 99, 235, 0.18);
+            border: 1px solid rgba(59, 130, 246, 0.45);
+            color: #93c5fd;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3.4rem;
+            line-height: 1.12;
+            font-weight: 700;
+            max-width: 720px;
+            margin-bottom: 18px;
+        }
+
+
+        .hero h1 strong {
+            color: var(--blue-bright);
+        }
+
+
+        .hero p {
+            color: #94a3b8;
+            font-size: 1.1rem;
+            max-width: 580px;
+            margin-bottom: 34px;
+        }
+
+
+        .btn-hero {
+            display: inline-block;
+            background-color: var(--blue-primary);
+            color: #ffffff;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+
+
+        .btn-hero:hover {
+            background-color: var(--blue-bright);
+            transform: translateY(-2px);
+        }
+
+
+        /* SEÇÃO DAS ETAPAS */
+        .etapas-section {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+
+        .section-top {
+            margin-bottom: 48px;
+            border-left: 4px solid var(--blue-primary);
+            padding-left: 18px;
+        }
+
+
+        .section-top span {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--blue-bright);
+            font-weight: 700;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+
+        .section-top h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.2rem;
+            color: var(--text-title);
+            transition: color 0.3s ease;
+        }
+
+
+        .etapas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+            gap: 24px;
+        }
+
+
+        .etapa-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 28px;
+            position: relative;
+            transition: background-color 0.3s ease, border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+            display: flex;
+            flex-direction: column;
+        }
+
+
+        .etapa-card:hover {
+            border-color: var(--blue-primary);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+            transform: translateY(-3px);
+        }
+
+
+        .etapa-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+
+        .etapa-badge {
+            background-color: var(--blue-soft);
+            color: var(--blue-bright);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 6px;
+        }
+
+
+        .etapa-num {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--num-color);
+        }
+
+
+        .etapa-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.35rem;
+            color: var(--text-title);
+            margin-bottom: 10px;
+            transition: color 0.3s ease;
+        }
+
+
+        .etapa-card p {
+            color: var(--text-body);
+            font-size: 0.94rem;
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+
+
+        .etapa-card p:last-child {
+            margin-bottom: 0;
+        }
+
+
+        /* CARD DESTAQUE DO TERCEIRÃO */
+        .etapa-terceirao {
+            grid-column: 1 / -1;
+            background-color: var(--terceirao-bg);
+            border: 1px solid var(--terceirao-border);
+        }
+
+
+        .etapa-terceirao .etapa-badge {
+            background-color: var(--blue-primary);
+            color: #ffffff;
+        }
+
+
+        .etapa-terceirao .etapa-num {
+            color: rgba(255, 255, 255, 0.15);
+        }
+
+
+        .etapa-terceirao h3 {
+            color: #ffffff;
+            font-size: 1.6rem;
+        }
+
+
+        .etapa-terceirao p {
+            color: #cbd5e1;
+        }
+
+
+        /* SEÇÃO FINAL (REDAÇÕES POR ÚLTIMO) */
+        .final-cta {
+            background-color: #090d16;
+            color: #ffffff;
+            text-align: center;
+            padding: 85px 20px;
+            border-top: 1px solid #1e293b;
+        }
+
+
+        .final-cta-box {
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+
+        .final-cta span {
+            color: var(--blue-bright);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+
+        .final-cta h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.2rem;
+            margin-bottom: 14px;
+        }
+
+
+        .final-cta p {
+            color: #94a3b8;
+            font-size: 1rem;
+            margin-bottom: 30px;
+        }
+
+
+        .btn-redacoes {
+            display: inline-block;
+            background-color: #ffffff;
+            color: #090d16;
+            padding: 15px 32px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.96rem;
+            text-decoration: none;
+            transition: background-color 0.2s, color 0.2s, transform 0.2s;
+        }
+
+
+        .btn-redacoes:hover {
+            background-color: var(--blue-primary);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+
+        footer {
+            background-color: #05080f;
+            color: #64748b;
+            text-align: center;
+            padding: 28px 20px;
+            font-size: 0.85rem;
+            border-top: 1px solid #111827;
+        }
+
+
+        @media (max-width: 720px) {
+            nav { padding: 14px 20px; }
+            .nav-menu { display: none; }
+            .etapas-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+
+    <nav>
+        <a href="#inicio" class="nav-logo"><span></span> Trajetória Escolar</a>
+        <div class="nav-right">
+            <ul class="nav-menu">
+                <li><a href="#inicio" class="active">Início</a></li>
+                <li><a href="#etapas">Anos Escolares</a></li>
+                <li><a href="redacoes.html">Redações</a></li>
+            </ul>
+            <button id="themeBtn" class="theme-toggle" aria-label="Alternar tema">🌙 Escuro</button>
+        </div>
+    </nav>
+
+
+    <header id="inicio" class="hero">
+        <div class="hero-inner">
+            <span class="hero-pill">Registro Acadêmico • Pré ao 3º EM</span>
+            <h1>Minha jornada pela <strong>educação básica</strong>.</h1>
+            <p>Uma retrospectiva completa de cada ano vivido na escola: as descobertas da infância, os desafios do Ensino Fundamental e a preparação final no Terceirão.</p>
+            <a href="#etapas" class="btn-hero">Explorar anos escolares</a>
+        </div>
+    </header>
+
+
+    <main id="etapas" class="etapas-section">
+        <div class="section-top">
+            <span>Linha do Tempo</span>
+            <h2>Etapas da minha formação</h2>
+        </div>
+
+
+        <div class="etapas-grid">
+
+
+            <!-- PRÉ -->
+            <article class="etapa-card">
+                <div class="etapa-header">
+                    <span class="etapa-badge">Educação Infantil</span>
+                    <span class="etapa-num">01</span>
+                </div>
+                <h3>Pré-Escola</h3>
+                <p>O primeiro contato com o ambiente escolar fora de casa. Foi uma fase marcada por brincadeiras educativas, desenhos, desenvolvimento da coordenação motora e os primeiros passos na socialização com colegas e professores, despertando a curiosidade pelas letras e números.</p>
+            </article>
+
+
+            <!-- 1º ANO -->
+            <article class="etapa-card">
+                <div class="etapa-header">
+                    <span class="etapa-badge">Fundamental I</span>
+                    <span class="etapa-num">02</span>
+                </div>
+                <h3>1º Ano</h3>
+                <p>A transição para o Ensino Fundamental trouxe carteiras, cadernos com pauta e as primeiras lições de casa. Foi o ano marcante da alfabetização, aprendendo a juntar sílabas, ler as primeiras palavras, escrever frases e resolver operações simples de adição e subtração.</p>
+            </article>
+
+
+            <!-- 2º ANO -->
+            <article class="etapa-card">
+                <div class="etapa-header">
+                    <span class="etapa-badge">Fundamental I</span>
+                    <span class="etapa-num">03</span>
+                </div>
+                <h3>2º Ano</h3>
+                <p>Com maior familiaridade com a rotina escolar, a leitura ganhou fluência através dos primeiros livros infantis e interpretação de histórias. Na matemática, os estudos avançaram para dezenas, centenas, noções de tempo e resolução de pequenos problemas cotidianos.</p>
+            </article>
+
+
+            <!-- 3º ANO -->
+            <article class="etapa-card">
+                <div class="etapa-header">
+                    <span class="etapa-badge">Fundamental I</span>
+                    <span class="etapa-num">04</span>
+                </div>
+                <h3>3º Ano</h3>
+                <p>Um salto importante de responsabilidade e concentração. Foi o ano de dominar a tabuada, a multiplicação e as primeiras divisões, além de aprofundar Ciências, História e Geografia, fortalecendo o trabalho em equipe e as amizades na turma.</p>
+            </article>
+
+
+            <!-- 4º ANO -->
+            <article class="etapa-card">
+                <div class="etapa-header">
+                    <span class="etapa-badge">Fundamental I</span>
+                    <span class="etapa-num">05</span>
+                </div>
+                <h3>4º Ano</h3>
+                <p>Fase de conquistar autonomia nos estudos: organizar a agenda, revisar conteúdos para avaliações e apresentar os primeiros seminários. Em Português, houve foco em gramática e pontuação; em Matemática, chegaram as frações e a geometria.</p>
+            </article>
+
+
+            <!-- 5º ANO -->
+            <article class="etapa-card">
+                <div class="etapa-header">
+                    <span class="etapa-badge">Fundamental I</span>
+                    <span class="etapa-num">06</span>
+                </div>
+                <h3>5º Ano</h3>
+                <p>O encerramento dos anos iniciais consolidou toda a base construída desde a alfabetização. As redações ficaram mais estruturadas, os cálculos exigiram maior raciocínio lógico e ficou a preparação para a grande mudança de ciclo escolar.</p>
+            </article>
+
+
+            <!-- 6º ANO -->
+            <article class="etapa-card">
+                <div class="etapa-header">
+                    <span class="etapa-badge">Fundamental II</span>
+                    <span class="etapa-num">07</span>
+                </div>
+                <h3>6º Ano</h3>
+                <p>Uma mudança radical de rotina: saída do modelo de professor único para vários docentes especialistas, troca de horários por sinais e múltiplos cadernos. Foi essencial aprender a gerir o tempo e conquistar independência na organização diária.</p>
+            </article>
+
+
+            <!-- 7º ANO -->
+            <article class="etapa-card">
+                <div class="etapa-header">
+                    <span class="etapa-badge">Fundamental II</span>
+                    <span class="etapa-num">08</span>
+                </div>
+                <h3>7º Ano</h3>
+                <p>Ano de construir identidade pessoal e acadêmica. Na matemática surgiram os números negativos e as primeiras equações algébricas; nas ciências humanas, os trabalhos exigiram pesquisa crítica, enquanto os laços de amizade se tornaram ainda mais sólidos.</p>
+            </article>
+
+
+            <!-- 8º ANO -->
+            <article class="etapa-card">
+                <div class="etapa-header">
+                    <span class="etapa-badge">Fundamental II</span>
+                    <span class="etapa-num">09</span>
+                </div>
+                <h3>8º Ano</h3>
+                <p>Etapa de amadurecimento intelectual e pessoal. Os projetos interdisciplinares em grupo exigiram planejamento e liderança, e os desafios das avaliações ensinaram a importância da constância, da disciplina e da superação diária.</p>
+            </article>
+
+
+            <!-- 9º ANO -->
+            <article class="etapa-card">
+                <div class="etapa-header">
+                    <span class="etapa-badge">Fundamental II</span>
+                    <span class="etapa-num">10</span>
+                </div>
+                <h3>9º Ano</h3>
+                <p>O último capítulo do Ensino Fundamental trouxe o primeiro contato direto com conceitos de Física e Química e maior profundidade na interpretação textual, encerrando um ciclo de nove anos com sentimento de dever cumprido e expectativa pelo Ensino Médio.</p>
+            </article>
+
+
+            <!-- 1º EM -->
+            <article class="etapa-card">
+                <div class="etapa-header">
+                    <span class="etapa-badge">Ensino Médio</span>
+                    <span class="etapa-num">11</span>
+                </div>
+                <h3>1º Ano do Ensino Médio</h3>
+                <p>A grade curricular se expandiu com Filosofia, Sociologia, Biologia aprofundada, Química e Física. Foi um período de adaptação a um ritmo mais intenso de simulados e cobranças, descobrindo afinidades entre as diferentes áreas do conhecimento.</p>
+            </article>
+
+
+            <!-- 2º EM -->
+            <article class="etapa-card">
+                <div class="etapa-header">
+                    <span class="etapa-badge">Ensino Médio</span>
+                    <span class="etapa-num">12</span>
+                </div>
+                <h3>2º Ano do Ensino Médio</h3>
+                <p>Com os conteúdos atingindo maior complexidade, a rotina de revisões e treinos de redação dissertativo-argumentativa tornou-se prioridade. Foi o ano de amadurecer escolhas vocacionais e traçar metas concretas para o futuro universitário.</p>
+            </article>
+
+
+            <!-- 3º EM (TERCEIRÃO) -->
+            <article class="etapa-card etapa-terceirao">
+                <div class="etapa-header">
+                    <span class="etapa-badge">Conclusão • 3º Ano EM</span>
+                    <span class="etapa-num">13</span>
+                </div>
+                <h3>Terceirão</h3>
+                <p>O ponto culminante de toda essa caminhada iniciada lá na pré-escola. Um ano intenso de foco total no ENEM, vestibulares, simulados e produção de redações, equilibrando a responsabilidade pelas escolhas profissionais com o desejo de aproveitar cada momento ao lado dos amigos e professores que fizeram parte dessa história.</p>
+            </article>
+
+
+        </div>
+    </main>
+
+
+    <!-- ÚLTIMA OPÇÃO: REDAÇÕES -->
+    <section class="final-cta">
+        <div class="final-cta-box">
+            <span>Próxima Etapa • Produções Textuais</span>
+            <h2>Confira minhas redações do Terceirão</h2>
+            <p>Acesse o portfólio com os textos dissertativo-argumentativos desenvolvidos ao longo do 3º ano do Ensino Médio, com notas e temas completos.</p>
+            <a href="redacoes.html" class="btn-redacoes">Acessar redações →</a>
+        </div>
+    </section>
+
+
+    <footer>
+        Minha Trajetória Escolar • Do Pré ao Terceirão
+    </footer>
+
+
+    <script>
+        const themeBtn = document.getElementById('themeBtn');
+        const body = document.body;
+
+
+        // Verifica se o usuário já tinha escolhido tema escuro anteriormente
+        if (localStorage.getItem('tema') === 'escuro') {
+            body.classList.add('dark-mode');
+            themeBtn.textContent = '☀️ Claro';
+        }
+
+
+        themeBtn.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            const isDark = body.classList.contains('dark-mode');
+            themeBtn.textContent = isDark ? '☀️ Claro' : '🌙 Escuro';
+            localStorage.setItem('tema', isDark ? 'escuro' : 'claro');
+        });
+    </script>
+
+
+</body>
+</html>
+
