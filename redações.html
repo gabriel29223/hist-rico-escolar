@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio de Redações • Terceirão</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-page: #f8fafc;
+            --card-bg: #ffffff;
+            --card-border: #e2e8f0;
+            --text-title: #090d16;
+            --text-body: #334155;
+            --text-muted: #64748b;
+            --input-bg: #ffffff;
+            --input-border: #cbd5e1;
+            --btn-filter-bg: #f8fafc;
+            --btn-filter-active: #090d16;
+            --btn-filter-active-text: #ffffff;
+            --blue-primary: #2563eb;
+            --blue-bright: #3b82f6;
+            --blue-soft: #eff6ff;
+        }
+
+
+        body.dark-mode {
+            --bg-page: #0b1120;
+            --card-bg: #111827;
+            --card-border: #1e293b;
+            --text-title: #f8fafc;
+            --text-body: #cbd5e1;
+            --text-muted: #94a3b8;
+            --input-bg: #0f172a;
+            --input-border: #334155;
+            --btn-filter-bg: #1e293b;
+            --btn-filter-active: #2563eb;
+            --btn-filter-active-text: #ffffff;
+            --blue-soft: rgba(37, 99, 235, 0.22);
+        }
+
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-body);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+
+        /* NAVBAR */
+        nav {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            background-color: rgba(9, 13, 22, 0.96);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            z-index: 1000;
+            padding: 16px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+
+        .nav-logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #ffffff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+
+        .nav-logo span {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background-color: var(--blue-bright);
+            border-radius: 2px;
+        }
+
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+
+        .nav-menu {
+            display: flex;
+            gap: 24px;
+            list-style: none;
+        }
+
+
+        .nav-menu a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: #ffffff;
+        }
+
+
+        .theme-toggle {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+
+
+        .theme-toggle:hover {
+            background-color: var(--blue-primary);
+            border-color: var(--blue-primary);
+        }
+
+
+        /* BANNER SUPERIOR */
+        .page-banner {
+            background-color: #090d16;
+            color: #ffffff;
+            padding: 65px 8%;
+            border-bottom: 1px solid #1e293b;
+        }
+
+
+        .banner-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+
+        .banner-inner span {
+            color: var(--blue-bright);
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+
+        .banner-inner h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 6px;
+        }
+
+
+        .banner-inner p {
+            color: #94a3b8;
+            font-size: 0.98rem;
+        }
+
+
+        .btn-back {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: background-color 0.2s;
+        }
+
+
+        .btn-back:hover {
+            background-color: var(--blue-primary);
+            border-color: var(--blue-primary);
+        }
+
+
+        /* CONTEÚDO E FILTROS */
+        main {
+            max-width: 1120px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 45px 20px 80px 20px;
+            flex-grow: 1;
+        }
+
+
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 35px;
+            background-color: var(--card-bg);
+            padding: 18px 22px;
+            border-radius: 12px;
+            border: 1px solid var(--card-border);
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+
+        .search-input {
+            flex: 1;
+            min-width: 240px;
+            padding: 11px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--input-border);
+            background-color: var(--input-bg);
+            color: var(--text-title);
+            font-size: 0.92rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+
+        .search-input:focus {
+            border-color: var(--blue-primary);
+        }
+
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+
+        .filter-btn {
+            background-color: var(--btn-filter-bg);
+            color: var(--text-title);
+            border: 1px solid var(--card-border);
+            padding: 9px 15px;
+            border-radius: 8px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+
+        .filter-btn:hover {
+            border-color: var(--blue-primary);
+            color: var(--blue-bright);
+        }
+
+
+        .filter-btn.active {
+            background-color: var(--btn-filter-active);
+            color: var(--btn-filter-active-text);
+            border-color: var(--btn-filter-active);
+        }
+
+
+        /* GRADE DE REDAÇÕES */
+        .redacoes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+
+        .redacao-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 26px;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+        }
+
+
+        .redacao-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--blue-primary);
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.14);
+        }
+
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+
+        .redacao-num {
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+        }
+
+
+        .redacao-nota {
+            background-color: var(--blue-soft);
+            color: var(--blue-bright);
+            font-weight: 700;
+            font-size: 0.82rem;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+
+        .redacao-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.18rem;
+            color: var(--text-title);
+            margin-bottom: 20px;
+            flex-grow: 1;
+            line-height: 1.4;
+        }
+
+
+        .read-more {
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--blue-bright);
+        }
+
+
+        /* MODAL */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: rgba(9, 13, 22, 0.8);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+
+        .modal-box {
+            background-color: var(--card-bg);
+            color: var(--text-body);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            max-width: 740px;
+            width: 100%;
+            max-height: 86vh;
+            overflow-y: auto;
+            padding: 36px;
+            position: relative;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+            border-top: 5px solid var(--blue-primary);
+        }
+
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 22px;
+            background-color: var(--bg-page);
+            border: 1px solid var(--card-border);
+            color: var(--text-title);
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+
+        .modal-close:hover {
+            background-color: var(--blue-primary);
+            color: #ffffff;
+        }
+
+
+        .modal-header-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+
+        .modal-box h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.55rem;
+            color: var(--text-title);
+            margin-bottom: 22px;
+            padding-right: 35px;
+            line-height: 1.3;
+        }
+
+
+        .modal-body p {
+            color: var(--text-body);
+            font-size: 0.98rem;
+            line-height: 1.8;
+            margin-bottom: 16px;
+            text-align: justify;
+            text-indent: 2em;
+        }
+
+
+        footer {
+            background-color: #05080f;
+            color: #64748b;
+            text-align: center;
+            padding: 28px 20px;
+            font-size: 0.85rem;
+        }
+
+
+        @media (max-width: 720px) {
+            nav { padding: 14px 20px; }
+            .nav-menu { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+
+    <nav>
+        <a href="index.html" class="nav-logo"><span></span> Trajetória Escolar</a>
+        <div class="nav-right">
+            <ul class="nav-menu">
+                <li><a href="index.html#inicio">Início</a></li>
+                <li><a href="index.html#etapas">Anos Escolares</a></li>
+                <li><a href="redacoes.html" class="active">Redações</a></li>
+            </ul>
+            <button id="themeBtn" class="theme-toggle" aria-label="Alternar tema">🌙 Escuro</button>
+        </div>
+    </nav>
+
+
+    <header class="page-banner">
+        <div class="banner-inner">
+            <div>
+                <span>Produção Textual • 3º Ano EM</span>
+                <h1>Portfólio de Redações</h1>
+                <p>17 textos dissertativo-argumentativos desenvolvidos ao longo do Terceirão.</p>
+            </div>
+            <a href="index.html" class="btn-back">← Voltar para trajetória</a>
+        </div>
+    </header>
+
+
+    <main>
+        <div class="toolbar">
+            <input type="text" id="searchInput" class="search-input" placeholder="Buscar por tema ou palavra-chave...">
+            <div class="filters">
+                <button class="filter-btn active" data-sort="padrao">Ordem Padrão</button>
+                <button class="filter-btn" data-sort="az">A - Z</button>
+                <button class="filter-btn" data-sort="menor">Menor Nota</button>
+                <button class="filter-btn" data-sort="maior">Maior Nota</button>
+            </div>
+        </div>
+
+
+        <div id="redacoesGrid" class="redacoes-grid"></div>
+    </main>
+
+
+    <!-- MODAL DE LEITURA -->
+    <div id="redacaoModal" class="modal-overlay">
+        <div class="modal-box">
+            <button id="closeModal" class="modal-close" title="Fechar">✕</button>
+            <div class="modal-header-info">
+                <span id="modalNum" class="redacao-num"></span>
+                <span id="modalNota" class="redacao-nota"></span>
+            </div>
+            <h2 id="modalTitulo"></h2>
+            <div id="modalTexto" class="modal-body"></div>
+        </div>
+    </div>
+
+
+    <footer>
+        Minha Trajetória Escolar • Portfólio de Redações
+    </footer>
+
+
+    <script>
+        // CONTROLE DE TEMA CLARO / ESCURO
+        const themeBtn = document.getElementById('themeBtn');
+        const body = document.body;
+
+
+        if (localStorage.getItem('tema') === 'escuro') {
+            body.classList.add('dark-mode');
+            themeBtn.textContent = '☀️ Claro';
+        }
+
+
+        themeBtn.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            const isDark = body.classList.contains('dark-mode');
+            themeBtn.textContent = isDark ? '☀️ Claro' : '🌙 Escuro';
+            localStorage.setItem('tema', isDark ? 'escuro' : 'claro');
+        });
+
+
+        // 17 REDAÇÕES INÉDITAS E ORIGINAIS
+        const redacoes = [
+            {
+                id: 1,
+                numero: "Redação 01",
+                nota: 640.0,
+                titulo: "Os desafios da mobilidade urbana nas grandes cidades brasileiras",
+                paragrafos: [
+                    "O crescimento acelerado dos centros urbanos brasileiros nas últimas décadas não foi acompanhado por um planejamento eficiente de transporte coletivo. Como consequência, milhões de cidadãos enfrentam diariamente congestionamentos extensos e precariedade na mobilidade urbana.",
+                    "Em primeiro plano, observa-se a priorização histórica do transporte individual motorizado em detrimento de modais públicos sustentáveis. A falta de corredores exclusivos de ônibus, metrôs e ciclovias aumenta o tempo de deslocamento e eleva a emissão de gases poluentes.",
+                    "Além disso, a concentração de empregos e serviços nas regiões centrais obriga moradores das periferias a percorrerem longas distâncias, comprometendo a qualidade de vida e a produtividade da população trabalhadora.",
+                    "Portanto, cabe às prefeituras municipais, com apoio do Ministério das Cidades, ampliar a malha metroviária, modernizar as frotas de ônibus e integrar ciclovias ao transporte público, garantindo deslocamento digno e sustentável."
+                ]
+            },
+            {
+                id: 2,
+                numero: "Redação 02",
+                nota: 720.0,
+                titulo: "A importância da educação financeira na formação dos jovens",
+                paragrafos: [
+                    "Na sociedade contemporânea, marcada pelo estímulo constante ao consumo e pela facilidade de acesso ao crédito digital, muitos jovens ingressam na vida adulta sem conhecimentos básicos sobre planejamento financeiro. Essa lacuna contribui diretamente para o endividamento precoce.",
+                    "Sob essa perspectiva, a ausência de conteúdos sobre orçamento, juros e investimentos na grade curricular tradicional deixa os estudantes vulneráveis a decisões impulsivas e armadilhas financeiras.",
+                    "Ademais, no ambiente familiar, o dinheiro ainda é tratado como um tema restrito aos adultos, privando crianças e adolescentes de desenvolverem hábitos saudáveis de poupança e consumo consciente desde cedo.",
+                    "Dessa forma, o Ministério da Educação deve incorporar a educação financeira de maneira prática nas escolas de Ensino Fundamental e Médio, preparando os jovens para uma vida adulta mais equilibrada e autônoma."
+                ]
+            },
+            {
+                id: 3,
+                numero: "Redação 03",
+                nota: 760.0,
+                titulo: "O impacto da poluição dos oceanos na biodiversidade marinha",
+                paragrafos: [
+                    "Os oceanos desempenham um papel vital na regulação climática e na manutenção da vida na Terra. Todavia, o descarte irregular de resíduos plásticos e substâncias químicas tem provocado uma grave crise ambiental nos ecossistemas marinhos.",
+                    "Em primeira análise, milhões de toneladas de plástico chegam anualmente aos mares, fragmentando-se em microplásticos que são ingeridos por peixes, tartarugas e aves marinhas, causando mortes e desequilíbrios na cadeia alimentar.",
+                    "Outrossim, a contaminação das águas costeiras prejudica diretamente comunidades pesqueiras e compromete a segurança alimentar de populações que dependem dos recursos marinhos para sua subsistência.",
+                    "Portanto, urge que o Governo Federal fortaleça a fiscalização ambiental nas zonas costeiras e incentive a substituição de plásticos descartáveis por embalagens biodegradáveis, protegendo a biodiversidade oceânica."
+                ]
+            },
+            {
+                id: 4,
+                numero: "Redação 04",
+                nota: 680.0,
+                titulo: "Insegurança alimentar e o desperdício de alimentos no Brasil",
+                paragrafos: [
+                    "Embora o Brasil figure entre os maiores produtores mundiais de alimentos, milhões de famílias ainda convivem diariamente com a insegurança alimentar. Paradoxalmente, toneladas de gêneros alimentícios são desperdiçadas todos os dias nas etapas de transporte, comercialização e consumo.",
+                    "Nesse contexto, falhas logísticas na cadeia de distribuição e padrões estéticos rigorosos impostos por supermercados fazem com que frutas e verduras perfeitamente próprias para o consumo sejam descartadas.",
+                    "Paralelamente, a falta de políticas integradas de redirecionamento de excedentes impede que alimentos próximos ao vencimento cheguem a instituições sociais e cozinhas comunitárias.",
+                    "Logo, o Poder Público, em parceria com redes varejistas e bancos de alimentos, deve criar incentivos fiscais para a doação segura de excedentes, combatendo simultaneamente a fome e o desperdício."
+                ]
+            },
+            {
+                id: 5,
+                numero: "Redação 05",
+                nota: 800.0,
+                titulo: "A valorização do esporte como ferramenta de transformação social",
+                paragrafos: [
+                    "O esporte vai muito além da competição física, configurando-se como um poderoso instrumento de inclusão social, saúde e cidadania. No entanto, a escassez de investimentos e espaços públicos adequados limita o acesso de jovens de baixa renda à prática esportiva.",
+                    "Em primeiro lugar, projetos esportivos em contraturno escolar afastam crianças e adolescentes de contextos de vulnerabilidade social, promovendo disciplina, trabalho em equipe e respeito às regras.",
+                    "Além disso, a ausência de infraestrutura esportiva nas escolas públicas e nos bairros periféricos impede a descoberta de novos talentos e agrava índices de sedentarismo na juventude.",
+                    "Assim, o Ministério do Esporte, em conjunto com prefeituras, deve revitalizar quadras comunitárias e ampliar bolsas de incentivo esportivo nas escolas públicas, promovendo saúde e oportunidades sociais."
+                ]
+            },
+            {
+                id: 6,
+                numero: "Redação 06",
+                nota: 560.0,
+                titulo: "Os efeitos do excesso de telas no sono e na concentração dos adolescentes",
+                paragrafos: [
+                    "O uso contínuo de smartphones, computadores e televisores tornou-se parte central da rotina dos adolescentes modernos. Contudo, a exposição excessiva às telas, especialmente durante o período noturno, tem prejudicado a qualidade do sono e o rendimento escolar.",
+                    "A luz azul emitida pelos dispositivos eletrônicos inibe a produção de melatonina, hormônio responsável pela indução do sono, fazendo com que muitos jovens durmam tarde e sintam fadiga ao longo do dia.",
+                    "Consequentemente, o cansaço acumulado reduz a capacidade de concentração em sala de aula, prejudica a memória e aumenta a irritabilidade no convívio social.",
+                    "Portanto, é necessário que famílias e escolas orientem os adolescentes sobre a higiene do sono e incentivem momentos de desconexão digital antes de dormir, preservando a saúde e o aprendizado."
+                ]
+            },
+            {
+                id: 7,
+                numero: "Redação 07",
+                nota: 840.0,
+                titulo: "Caminhos para combater o trabalho infantil no Brasil",
+                paragrafos: [
+                    "A Constituição Federal e o Estatuto da Criança e do Adolescente asseguram o direito fundamental à educação, ao lazer e à proteção integral contra qualquer forma de exploração. Ainda assim, o trabalho infantil persiste como uma grave violação de direitos humanos no Brasil.",
+                    "Sob essa ótica, a desigualdade socioeconômica leva muitas famílias em situação de extrema pobreza a recorrerem ao trabalho precoce de seus filhos como forma de complementar a renda doméstica.",
+                    "Como resultado, crianças e adolescentes submetidos a jornadas exaustivas abandonam os estudos ou apresentam baixo rendimento escolar, perpetuando um ciclo intergeracional de pobreza e exclusão.",
+                    "Dessa forma, o Governo Federal deve ampliar programas de transferência de renda condicionados à frequência escolar e intensificar a fiscalização trabalhista, garantindo que toda criança tenha o direito de estudar e brincar."
+                ]
+            },
+            {
+                id: 8,
+                numero: "Redação 08",
+                nota: 600.0,
+                titulo: "A importância da leitura na formação do pensamento crítico",
+                paragrafos: [
+                    "Em uma era dominada por vídeos curtos e informações fragmentadas na internet, o hábito da leitura profunda enfrenta sérios desafios entre os jovens. No entanto, ler continua sendo um dos pilares essenciais para o desenvolvimento do pensamento crítico e da argumentação.",
+                    "A leitura de livros literários, científicos e jornalísticos amplia o vocabulário, melhora a escrita e permite que o indivíduo compreenda diferentes realidades históricas e sociais.",
+                    "Entretanto, o alto preço dos livros no país e a falta de bibliotecas equipadas em muitas regiões dificultam o acesso democrático à literatura.",
+                    "Portanto, cabe ao Poder Público investir na modernização de bibliotecas escolares e comunitárias, além de promover feiras literárias e clubes de leitura que despertem o prazer pelos livros."
+                ]
+            },
+            {
+                id: 9,
+                numero: "Redação 09",
+                nota: 740.0,
+                titulo: "Desafios da saúde mental entre estudantes no período pré-vestibular",
+                paragrafos: [
+                    "O último ano da educação básica representa um momento decisivo na vida dos estudantes, marcado pela preparação para exames vestibulares e pela escolha profissional. Porém, a cobrança excessiva por resultados tem desencadeado altos índices de ansiedade e esgotamento emocional.",
+                    "Em primeira análise, a pressão familiar e social por aprovação imediata faz com que muitos jovens abdiquem do lazer e do descanso, desenvolvendo quadros de estresse crônico.",
+                    "Ademais, muitas instituições de ensino focam exclusivamente no desempenho acadêmico, negligenciando o suporte psicológico e o acolhimento emocional dos alunos nessa fase de transição.",
+                    "Logo, as escolas devem contar com equipes de psicologia escolar e promover rodas de apoio e orientação vocacional, equilibrando a preparação acadêmica com o cuidado à saúde mental."
+                ]
+            },
+            {
+                id: 10,
+                numero: "Redação 10",
+                nota: 680.0,
+                titulo: "O papel da ciência e da pesquisa no desenvolvimento do país",
+                paragrafos: [
+                    "O investimento contínuo em ciência, tecnologia e inovação é o motor que impulsiona a soberania e o desenvolvimento econômico das nações. No Brasil, contudo, cortes orçamentários frequentes ameaçam a continuidade de pesquisas essenciais nas universidades públicas.",
+                    "Sem recursos adequados para laboratórios e bolsas de estudo, muitos pesquisadores jovens acabam deixando o país em busca de melhores condições no exterior, fenômeno conhecido como fuga de cérebros.",
+                    "Além disso, o distanciamento entre a produção científica e a sociedade dificulta o reconhecimento público da importância da ciência para a saúde, a agricultura e a preservação ambiental.",
+                    "Assim, o Estado deve assegurar financiamento estável às agências de fomento científico e incentivar projetos de divulgação científica nas escolas, fortalecendo o futuro tecnológico nacional."
+                ]
+            },
+            {
+                id: 11,
+                numero: "Redação 11",
+                nota: 780.0,
+                titulo: "A inclusão de pessoas com deficiência no mercado de trabalho brasileiro",
+                paragrafos: [
+                    "Embora a Lei de Cotas estabeleça a obrigatoriedade de contratação de pessoas com deficiência em empresas de médio e grande porte, a inclusão efetiva desse grupo no mercado de trabalho ainda esbarra em barreiras físicas e atitudinais.",
+                    "Em muitos ambientes corporativos, a falta de acessibilidade arquitetônica e de tecnologias assistivas impede que profissionais com deficiência desempenhem suas funções com autonomia.",
+                    "Somado a isso, o capacitismo — preconceito que subestima a capacidade produtiva dessas pessoas — restringe suas oportunidades a cargos operacionais, dificultando o crescimento na carreira.",
+                    "Portanto, cabe ao Ministério do Trabalho fiscalizar não apenas o preenchimento das vagas, mas também as condições de acessibilidade e capacitação profissional, promovendo ambientes verdadeiramente inclusivos."
+                ]
+            },
+            {
+                id: 12,
+                numero: "Redação 12",
+                nota: 520.0,
+                titulo: "O consumo consciente e os impactos do fast fashion no meio ambiente",
+                paragrafos: [
+                    "A indústria da moda rápida, conhecida como fast fashion, popularizou roupas baratas e coleções renovadas semanalmente. Entretanto, esse modelo de produção acelerada gera graves impactos ambientais e sociais em escala global.",
+                    "Para manter preços baixos e alta rotatividade, muitas cadeias produtivas consomem volumes imensos de água, utilizam corantes poluentes e descartam toneladas de resíduos têxteis em aterros sanitários.",
+                    "Além disso, a cultura do descarte rápido estimula o consumismo impulsivo, fazendo com que peças sejam usadas poucas vezes antes de serem jogadas fora.",
+                    "Dessa maneira, é fundamental incentivar a moda sustentável, a reciclagem de tecidos e campanhas de conscientização que estimulem os consumidores a priorizarem a durabilidade sobre o excesso."
+                ]
+            },
+            {
+                id: 13,
+                numero: "Redação 13",
+                nota: 820.0,
+                titulo: "Envelhecimento populacional e os desafios da previdência e saúde no Brasil",
+                paragrafos: [
+                    "O aumento da expectativa de vida e a redução das taxas de natalidade estão transformando rapidamente a pirâmide etária brasileira. Esse processo de envelhecimento populacional exige adaptações urgentes nas políticas públicas de saúde e assistência social.",
+                    "Com o crescimento da população idosa, aumenta também a demanda por atendimentos médicos especializados, medicamentos contínuos e centros de convivência voltados à terceira idade.",
+                    "Paralelamente, o sistema previdenciário enfrenta o desafio de manter seu equilíbrio financeiro diante de uma proporção menor de trabalhadores ativos contribuindo para cada aposentado.",
+                    "Portanto, o Estado deve fortalecer a atenção primária à saúde geriátrica, adaptar as cidades com calçadas e transportes acessíveis e planejar reformas sustentáveis que garantam dignidade aos idosos."
+                ]
+            },
+            {
+                id: 14,
+                numero: "Redação 14",
+                nota: 660.0,
+                titulo: "A importância da doação de sangue e órgãos para salvar vidas",
+                paragrafos: [
+                    "A doação voluntária de sangue e órgãos é um gesto de solidariedade capaz de salvar milhares de vidas todos os anos. No entanto, os hemocentros brasileiros frequentemente operam com estoques abaixo do ideal, e as filas de transplante permanecem extensas.",
+                    "Entre os principais obstáculos estão a desinformação, os mitos sobre os procedimentos médicos e a falta de diálogo dentro das famílias sobre o desejo de ser doador de órgãos.",
+                    "Quando a população não recebe esclarecimentos claros sobre a segurança e a relevância desses atos, muitas oportunidades de salvar pacientes em estado grave acabam sendo perdidas.",
+                    "Logo, o Ministério da Saúde deve promover campanhas contínuas de conscientização e facilitar o acesso aos postos de coleta de sangue, incentivando a cultura da doação solidária no país."
+                ]
+            },
+            {
+                id: 15,
+                numero: "Redação 15",
+                nota: 700.0,
+                titulo: "Os desafios do saneamento básico e seus reflexos na saúde pública",
+                paragrafos: [
+                    "O acesso à água tratada e à coleta de esgoto é um direito básico essencial para a dignidade humana. Contudo, milhões de brasileiros ainda vivem sem saneamento básico adequado, o que reflete diretamente nos indicadores de saúde pública.",
+                    "A ausência de tratamento de esgoto contamina rios e solos, favorecendo a proliferação de doenças de veiculação hídrica que atingem principalmente crianças e moradores de áreas periféricas.",
+                    "Além do impacto sanitário, a falta de infraestrutura urbana compromete o desenvolvimento econômico local e a preservação dos recursos hídricos das cidades.",
+                    "Assim, o Poder Público deve acelerar os investimentos previstos no Marco Legal do Saneamento, priorizando regiões vulneráveis para universalizar o acesso à água limpa e ao tratamento de esgoto."
+                ]
+            },
+            {
+                id: 16,
+                numero: "Redação 16",
+                nota: 760.0,
+                titulo: "A preservação das línguas e tradições culturais regionais no Brasil",
+                paragrafos: [
+                    "O Brasil possui uma riqueza cultural imensa, expressa em seus sotaques, festas populares, culinária e línguas indígenas e regionais. Entretanto, o processo de globalização e homogeneização cultural ameaça apagar manifestações tradicionais locais.",
+                    "Muitas vezes, expressões regionais são alvo de preconceito linguístico, o que desestimula as novas gerações a manterem vivas as tradições herdadas de suas comunidades.",
+                    "Valorizar a diversidade cultural regional não significa rejeitar a modernidade, mas reconhecer que a identidade nacional se constrói a partir da soma de suas diferentes raízes.",
+                    "Portanto, as escolas e secretarias de cultura devem incentivar festivais regionais, oficinas de arte popular e o respeito às variedades linguísticas, preservando a memória viva do povo brasileiro."
+                ]
+            },
+            {
+                id: 17,
+                numero: "Redação 17",
+                nota: 880.0,
+                titulo: "O papel da juventude na construção de uma sociedade mais sustentável",
+                paragrafos: [
+                    "Diante das urgências ambientais do século XXI, a juventude tem assumido um protagonismo cada vez maior na defesa do meio ambiente e na cobrança por políticas climáticas eficazes. Essa mobilização demonstra que os jovens compreendem que o futuro do planeta depende das escolhas feitas no presente.",
+                    "Por meio de grêmios estudantis, coletivos ecológicos e redes digitais, estudantes organizam ações de reciclagem, plantio de árvores e conscientização sobre o uso racional de água e energia.",
+                    "Contudo, para que esse engajamento gere transformações estruturais, é indispensável que os jovens tenham voz ativa nos espaços de decisão comunitária e recebam apoio institucional.",
+                    "Dessa forma, escolas e municípios devem criar conselhos juvenis de sustentabilidade e financiar projetos ambientais liderados por estudantes, transformando ideias em ações concretas para um mundo mais equilibrado."
+                ]
+            }
+        ];
+
+
+        const grid = document.getElementById('redacoesGrid');
+        const searchInput = document.getElementById('searchInput');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const modal = document.getElementById('redacaoModal');
+        const closeModalBtn = document.getElementById('closeModal');
+
+
+        let currentSort = 'padrao';
+        let currentSearch = '';
+
+
+        function renderRedacoes() {
+            let lista = redacoes.filter(r =>
+                r.titulo.toLowerCase().includes(currentSearch.toLowerCase())
+            );
+
+
+            if (currentSort === 'az') {
+                lista.sort((a, b) => a.titulo.localeCompare(b.titulo));
+            } else if (currentSort === 'menor') {
+                lista.sort((a, b) => a.nota - b.nota);
+            } else if (currentSort === 'maior') {
+                lista.sort((a, b) => b.nota - a.nota);
+            } else {
+                lista.sort((a, b) => a.id - b.id);
+            }
+
+
+            grid.innerHTML = '';
+
+
+            if (lista.length === 0) {
+                grid.innerHTML = '<p style="grid-column: 1/-1; text-align:center; color:var(--text-muted);">Nenhuma redação encontrada com esse tema.</p>';
+                return;
+            }
+
+
+            lista.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'redacao-card';
+                card.innerHTML = `
+                    <div class="card-top">
+                        <span class="redacao-num">${item.numero}</span>
+                        <span class="redacao-nota">Nota: ${item.nota.toFixed(1)}</span>
+                    </div>
+                    <h3>${item.titulo}</h3>
+                    <span class="read-more">Ler texto completo →</span>
+                `;
+                card.addEventListener('click', () => abrirModal(item));
+                grid.appendChild(card);
+            });
+        }
+
+
+        function abrirModal(item) {
+            document.getElementById('modalNum').textContent = item.numero;
+            document.getElementById('modalNota').textContent = `Nota: ${item.nota.toFixed(1)}`;
+            document.getElementById('modalTitulo').textContent = item.titulo;
+            document.getElementById('modalTexto').innerHTML = item.paragrafos
+                .map(p => `<p>${p}</p>`)
+                .join('');
+            modal.classList.add('open');
+        }
+
+
+        closeModalBtn.addEventListener('click', () => modal.classList.remove('open'));
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) modal.classList.remove('open');
+        });
+
+
+        searchInput.addEventListener('input', (e) => {
+            currentSearch = e.target.value;
+            renderRedacoes();
+        });
+
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentSort = btn.dataset.sort;
+                renderRedacoes();
+            });
+        });
+
+
+        renderRedacoes();
+    </script>
+</body>
+</html>
+
